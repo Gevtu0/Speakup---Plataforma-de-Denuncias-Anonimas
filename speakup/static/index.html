@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#113c39">
+<meta name="description" content="SpeakUp — protótipo acadêmico de registro e acompanhamento de relatos.">
+<title>SpeakUp — Canal de relatos</title>
+<link rel="stylesheet" href="/assets/styles.css"><script src="/assets/common.js" defer></script><script src="/assets/public.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir ao conteúdo</a>
+<header class="header"><div class="shell header-inner"><a class="brand" href="#inicio" data-view="home" aria-label="SpeakUp, início"><span class="brand-mark" aria-hidden="true"><span></span></span>Speak<span>Up</span><span class="brand-dot">.</span></a><nav aria-label="Navegação principal"><button type="button" class="nav-link" data-view="home">Início</button><button type="button" class="nav-link" data-view="report">Registrar</button><button type="button" class="nav-link" data-view="track">Acompanhar</button><button type="button" class="nav-link account-nav" data-view="account" id="account-nav">Minha conta</button></nav></div></header>
+<div class="demo-notice"><div class="shell"><strong>Ambiente acadêmico de demonstração.</strong> Não envie denúncias reais, documentos ou dados pessoais.</div></div>
+<main class="shell main" id="main">
+<section id="view-home" class="view">
+<div class="hero">
+<div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> CANAL DE RELATOS</p><h1>Sua voz<br>merece ser <em>ouvida.</em></h1><p class="hero-description">Registre uma situação que precisa de atenção e acompanhe seu andamento. Você decide se deseja vincular o relato a uma conta ou enviá-lo anonimamente.</p><div class="actions"><button class="btn primary" data-view="report">Registrar um relato <span aria-hidden="true">→</span></button><button class="btn secondary" data-view="track">Acompanhar relato</button></div></div>
+<div class="hero-panel"><div class="hero-panel-top"><span class="dot"></span><strong>Seu relato, sua escolha.</strong></div><div class="privacy-flow"><div class="flow-item"><div class="flow-icon"><span>01</span></div><div><h3>Descreva a situação</h3><p>Escolha uma categoria e conte o necessário, sem informações identificáveis.</p></div></div><div class="flow-item"><div class="flow-icon"><span>02</span></div><div><h3>Guarde seu código</h3><p>Receba uma chave exclusiva para consultar o andamento.</p></div></div><div class="flow-item"><div class="flow-icon"><span>03</span></div><div><h3>Acompanhe o retorno</h3><p>Veja as atualizações sem precisar criar uma conta.</p></div></div></div><div class="hero-panel-bottom"><span class="status-dot"></span> Cadastro opcional</div></div>
+</div>
+<div class="section-heading"><p class="eyebrow">COMO USAR</p><h2>O que você precisa fazer?</h2></div>
+<div class="action-grid">
+<article class="action-card"><span class="card-icon" aria-hidden="true">+</span><h3>Registrar relato</h3><p>Informe uma situação de assédio, discriminação, fraude, segurança ou conduta ética.</p><button class="text-button" data-view="report">Começar <span aria-hidden="true">↗</span></button></article>
+<article class="action-card"><span class="card-icon" aria-hidden="true">⌕</span><h3>Acompanhar andamento</h3><p>Consulte o progresso usando o código secreto entregue no registro.</p><button class="text-button" data-view="track">Consultar código <span aria-hidden="true">↗</span></button></article>
+<article class="action-card"><span class="card-icon" aria-hidden="true">◎</span><h3>Minha conta</h3><p>Crie uma conta com um nome de usuário para organizar apenas os relatos que escolher vincular.</p><button class="text-button" data-view="account">Acessar conta <span aria-hidden="true">↗</span></button></article>
+</div>
+<div class="privacy-note"><h3>Privacidade e limites</h3><p>O envio anônimo não exige cadastro nem associa o relato à conta, mesmo se você estiver conectado. O texto digitado e a infraestrutura de hospedagem podem revelar informações; não há garantia de anonimato absoluto. Este protótipo não substitui canais oficiais ou serviços de emergência.</p></div>
+</section>
+<section id="view-report" class="view narrow" hidden>
+<button class="back" type="button" data-view="home">← Voltar ao início</button>
+<div class="section-heading"><p class="eyebrow">REGISTRO</p><h1 class="page-title">Conte o que aconteceu.</h1><p>Forneça somente as informações necessárias. Não inclua nomes, CPF, telefone, endereço, documentos ou outras informações pessoais.</p></div>
+<div class="form-card" id="report-card">
+<form id="report-form">
+<fieldset><legend>Como deseja enviar?</legend><label class="choice"><input type="radio" name="mode" value="anonymous" checked><span><strong>Anônimo</strong><small>O relato não será vinculado a nenhuma conta.</small></span><span class="choice-tag">Padrão</span></label><label class="choice" id="linked-choice"><input type="radio" name="mode" value="linked" id="linked-mode" disabled><span><strong>Vinculado à minha conta</strong><small id="linked-help">Entre em sua conta para utilizar esta opção.</small></span></label><button type="button" class="text-button account-switch" data-view="account" id="link-account">Entrar ou criar conta</button></fieldset>
+<div class="field"><label for="category">Categoria</label><select required id="category" name="category"><option value="">Selecione uma categoria</option></select></div>
+<div class="field"><label for="description">Descreva a situação</label><textarea id="description" name="description" rows="7" minlength="20" maxlength="5000" required placeholder="Explique o que ocorreu e o contexto, sem incluir dados pessoais."></textarea><div class="field-foot"><small>Mínimo de 20 caracteres.</small><small id="char-count">0 / 5000</small></div></div>
+<div class="subtle-box"><strong>Importante:</strong> um código secreto será exibido após o envio. Guarde-o em local seguro. Não é possível recuperar o código de um relato anônimo perdido.</div>
+<p class="feedback" id="report-message" role="alert" hidden></p><button type="submit" class="btn primary wide">Enviar relato <span aria-hidden="true">→</span></button>
+</form></div>
+<div class="success-card" id="report-success" hidden tabindex="-1"><div class="success-symbol" aria-hidden="true">✓</div><p class="eyebrow">RELATO REGISTRADO</p><h2>Recebemos seu relato.</h2><p>Guarde o código a seguir. Ele é a chave de acesso ao andamento e não será exibido novamente.</p><div class="code-box"><span class="field-label">Código secreto</span><code id="new-code"></code><button type="button" class="btn secondary small" id="copy-code">Copiar código</button></div><p id="new-reference" class="muted"></p><p class="feedback" id="copy-message" role="status" hidden></p><div class="actions"><button class="btn primary" id="track-new">Acompanhar agora</button><button class="btn secondary" data-view="home">Voltar ao início</button></div></div>
+</section>
+<section id="view-track" class="view narrow" hidden>
+<button class="back" type="button" data-view="home">← Voltar ao início</button>
+<div class="section-heading"><p class="eyebrow">ACOMPANHAMENTO</p><h1 class="page-title">Consulte seu relato.</h1><p>Insira o código secreto recebido no momento do registro.</p></div>
+<div class="form-card"><form id="track-form"><div class="field"><label for="track-code">Código secreto</label><input id="track-code" name="code" type="text" required spellcheck="false" maxlength="60" placeholder="SPK-…" autocomplete="off" autocapitalize="off"><small>O código diferencia letras maiúsculas e minúsculas.</small></div><p class="feedback" id="track-message" role="alert" hidden></p><button class="btn primary wide" type="submit">Consultar andamento <span aria-hidden="true">→</span></button></form></div>
+<div id="track-result" class="result-card" hidden tabindex="-1"></div>
+</section>
+<section id="view-account" class="view narrow" hidden>
+<button class="back" type="button" data-view="home">← Voltar ao início</button>
+<div class="section-heading"><p class="eyebrow">CONTA OPCIONAL</p><h1 class="page-title">Minha conta.</h1><p>Organize seus relatos vinculados. Você pode continuar registrando anonimamente mesmo quando conectado.</p></div>
+<div id="account-auth" class="form-card"><div class="tabs"><button class="tab active" aria-pressed="true" type="button" id="login-tab">Entrar</button><button class="tab" aria-pressed="false" type="button" id="register-tab">Criar conta</button></div><form id="auth-form"><div class="field"><label for="username">Nome de usuário</label><input id="username" type="text" required minlength="3" maxlength="32" autocapitalize="none" autocomplete="username" pattern="[A-Za-z0-9_.\-]{3,32}" placeholder="Seu apelido"><small>Use um apelido, não seu nome completo ou e-mail.</small></div><div class="field"><label for="password">Senha</label><input type="password" id="password" autocomplete="current-password" maxlength="128" required><small id="password-help">Informe sua senha.</small></div><p class="subtle-box" id="register-note" hidden>Não solicitamos e-mail ou telefone. Nesta versão, não há recuperação de senha; guarde suas credenciais.</p><p class="feedback" id="auth-message" role="alert" hidden></p><button class="btn primary wide" type="submit" id="auth-submit">Entrar</button></form></div>
+<div id="account-history" hidden><div class="account-header"><div><span class="field-label">Conectado como</span><h2 id="account-name"></h2></div><button class="btn secondary small" id="logout">Sair</button></div><p class="muted">Somente os relatos enviados com vínculo à sua conta aparecem aqui.</p><p class="feedback" id="history-message" role="alert" hidden></p><div id="history-list" class="history-list"></div><div id="history-pagination" class="pagination" hidden><button class="btn secondary small" id="history-prev">Anterior</button><span id="history-page"></span><button class="btn secondary small" id="history-next">Próxima</button></div><div id="history-result" class="result-card" hidden></div><button class="btn primary" data-view="report">Novo relato <span aria-hidden="true">→</span></button></div>
+</section>
+</main>
+<footer><div class="shell footer-inner"><a class="brand small-brand" href="#inicio" data-view="home">Speak<span>Up</span><span class="brand-dot">.</span></a><p>Protótipo acadêmico · v2.0.0</p><a href="/admin" class="footer-link">Área administrativa →</a></div></footer>
+</body>
+</html>
